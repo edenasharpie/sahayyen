@@ -70,3 +70,12 @@ class StateStore:
         if key not in self._handlers:
             self._handlers[key] = []
         self._handlers[key].append(handler)
+
+    def dump(self) -> dict[str, Any]:
+        """
+        Return a shallow copy of all state.
+
+        :return: A copy of the entire state
+        :rtype: dict[str, Any]
+        """
+        return self._state.copy()
